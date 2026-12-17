@@ -17,8 +17,10 @@ extension OCI.Image {
             switch algorithm {
             case "sha256":
                 guard encoded.utf8.count == 64, hexadecimal else { throw .invalid(text) }
+
             case "sha512":
                 guard encoded.utf8.count == 128, hexadecimal else { throw .invalid(text) }
+
             default:
                 break
             }

@@ -45,6 +45,6 @@ extension OCI.Image.Platform {
 
 extension OCI.Image.Platform: CustomStringConvertible {
     public var description: String {
-        [os.rawValue, architecture.rawValue, variant].compactMap(\.self).joined(separator: "/")
+        variant.map { "\(os)/\(architecture)/\($0)" } ?? "\(os)/\(architecture)"
     }
 }
