@@ -13,18 +13,20 @@ extension OCI.Image {
 
         public init(_ text: some StringProtocol) throws(Error) {
             let text = String(text)
-            let parts = text.split(separator: "/", omittingEmptySubsequences: false)
-            guard parts.count == 2 || parts.count == 3 else {
+            guard let first = text.utf8.firstIndex(of: 47) else {
                 throw .invalid(text)
             }
-            if parts.count == 3, !Self.isComponent(parts[2]) {
+            let afterFirst = text.index(after: first)
+            let second = text.utf8[afterFirst...].firstIndex(of: 47)
+            let variant = second.map { text[text.index(after: $0)...] }
+            if let variant, !Self.isComponent(variant) {
                 throw .invalid(text)
             }
             do throws(OCI.Image.Platform.Component.Error) {
                 try self.init(
-                    os: OS(parts[0]),
-                    architecture: Architecture(parts[1]),
-                    variant: parts.count == 3 ? String(parts[2]) : nil
+                    os: OS(text[..<first]),
+                    architecture: Architecture(text[afterFirst..<(second ?? text.endIndex)]),
+                    variant: variant.map(String.init)
                 )
             } catch {
                 throw .invalid(text)
