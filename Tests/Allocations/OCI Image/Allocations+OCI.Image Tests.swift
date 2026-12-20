@@ -9,7 +9,7 @@
             let text = "sha256:6c3c624b58dbbcd3c0dd82b4c53f04194d1247c6eebdaab7c610cf7d66709b3b"
             let digest = try OCI.Image.Digest(text)
             Self.record("OCI.Image.Digest.init(_:)", expected: 0) {
-                Benchmark.consume(try? OCI.Image.Digest(text))
+                do { Benchmark.consume(try OCI.Image.Digest(text)) } catch {}
             }
             Self.record("OCI.Image.Digest.algorithm", expected: 0) { Benchmark.consume(digest.algorithm) }
             Self.record("OCI.Image.Digest.encoded", expected: 0) { Benchmark.consume(digest.encoded) }
@@ -22,11 +22,11 @@
             let architecture = try OCI.Image.Platform.Architecture("arm64")
             let platform = try OCI.Image.Platform("linux/arm64/v8")
             Self.record("OCI.Image.Platform.OS.init(_:)", expected: 0) {
-                Benchmark.consume(try? OCI.Image.Platform.OS("linux"))
+                do { Benchmark.consume(try OCI.Image.Platform.OS("linux")) } catch {}
             }
             Self.record("OCI.Image.Platform.OS.description", expected: 0) { Benchmark.consume(os.description) }
             Self.record("OCI.Image.Platform.Architecture.init(_:)", expected: 0) {
-                Benchmark.consume(try? OCI.Image.Platform.Architecture("arm64"))
+                do { Benchmark.consume(try OCI.Image.Platform.Architecture("arm64")) } catch {}
             }
             Self.record("OCI.Image.Platform.Architecture.description", expected: 0) {
                 Benchmark.consume(architecture.description)
@@ -35,7 +35,7 @@
                 Benchmark.consume(OCI.Image.Platform(os: os, architecture: architecture, variant: "v8"))
             }
             Self.record("OCI.Image.Platform.init(_:)", expected: 1) {
-                Benchmark.consume(try? OCI.Image.Platform("linux/arm64/v8"))
+                do { Benchmark.consume(try OCI.Image.Platform("linux/arm64/v8")) } catch {}
             }
             Self.record("OCI.Image.Platform.description", expected: 1) { Benchmark.consume(platform.description) }
         }
