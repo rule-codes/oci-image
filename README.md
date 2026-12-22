@@ -1,3 +1,38 @@
 # oci-image
 
-The OCI Image Format Specification (https://github.com/opencontainers/image-spec) as types: `OCI.Image.Digest` and `OCI.Image.Platform`.
+Use this package when you need values from the OCI Image Format Specification as types: an image digest and a platform.
+
+Class: standard.
+
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/oci-image", branch: "main")`
+- `.product(name: "OCI Image", package: "oci-image")`
+
+## Products
+
+- `OCI Image` (library)
+
+## Platforms
+
+- macOS 27
+- iOS 27
+- tvOS 27
+- watchOS 27
+- visionOS 27
+
+## Interface
+
+### OCI_Image
+
+- `OCI.Image` (enum)
+- `OCI.Image.Digest` (struct)
+- `OCI.Image.Digest.Error` (enum)
+- `OCI.Image.Platform` (struct)
+- `OCI.Image.Platform.Architecture` (struct)
+- `OCI.Image.Platform.Component` (enum)
+- `OCI.Image.Platform.Component.Error` (enum)
+- `OCI.Image.Platform.Error` (enum)
+- `OCI.Image.Platform.OS` (struct)
