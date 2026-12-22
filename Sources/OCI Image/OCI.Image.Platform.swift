@@ -1,6 +1,6 @@
 extension OCI.Image {
 
-    @frozen public struct Platform: Sendable, Equatable, Hashable {
+    @frozen public struct Platform: Equatable, Hashable {
         public let os: OS
         public let architecture: Architecture
         public let variant: String?

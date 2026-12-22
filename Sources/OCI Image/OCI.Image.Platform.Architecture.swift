@@ -1,6 +1,6 @@
 extension OCI.Image.Platform {
 
-    @frozen public struct Architecture: Sendable, Equatable, Hashable, RawRepresentable {
+    @frozen public struct Architecture: Equatable, Hashable {
         public let rawValue: String
 
         public init(_ text: some StringProtocol) throws(OCI.Image.Platform.Component.Error) {
@@ -8,14 +8,6 @@ extension OCI.Image.Platform {
                 throw .invalid(String(text))
             }
             self.rawValue = String(text)
-        }
-
-        public init?(rawValue: String) {
-            do throws(OCI.Image.Platform.Component.Error) {
-                try self.init(rawValue)
-            } catch {
-                return nil
-            }
         }
     }
 }

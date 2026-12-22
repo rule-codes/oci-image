@@ -1,6 +1,6 @@
 extension OCI.Image {
 
-    @frozen public struct Digest: Sendable, Equatable, Hashable, RawRepresentable {
+    @frozen public struct Digest: Equatable, Hashable, RawRepresentable {
         public let rawValue: String
 
         public init(_ text: some StringProtocol) throws(Error) {
@@ -39,11 +39,11 @@ extension OCI.Image {
 
 extension OCI.Image.Digest {
     public var algorithm: Substring {
-        rawValue[..<(rawValue.firstIndex(of: ":") ?? rawValue.endIndex)]
+        rawValue.prefix { $0 != ":" }
     }
 
     public var encoded: Substring {
-        rawValue[rawValue.index(after: rawValue.firstIndex(of: ":") ?? rawValue.startIndex)...]
+        rawValue[algorithm.endIndex...].dropFirst()
     }
 }
 
