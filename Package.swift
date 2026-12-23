@@ -15,7 +15,7 @@ let package = Package(
         .library(name: "OCI Image", targets: ["OCI Image"])
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/oci.git", branch: "main")
+        .package(url: "https://github.com/rule-codes/oci", branch: "main")
     ],
     targets: [
         .target(
