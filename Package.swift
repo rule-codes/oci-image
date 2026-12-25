@@ -15,12 +15,12 @@ let package = Package(
         .library(name: "OCI Image", targets: ["OCI Image"])
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/oci", branch: "main")
+        .package(url: "https://github.com/rule-codes/oci-publications", branch: "main")
     ],
     targets: [
         .target(
             name: "OCI Image",
-            dependencies: [.product(name: "OCI", package: "oci")]
+            dependencies: [.product(name: "OCI", package: "oci-publications")]
         ),
         .testTarget(
             name: "OCI Image Tests",
