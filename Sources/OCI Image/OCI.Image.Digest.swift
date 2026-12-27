@@ -43,7 +43,7 @@ extension OCI.Image.Digest {
     }
 
     public var encoded: Substring {
-        rawValue[algorithm.endIndex...].dropFirst()
+        rawValue.drop { $0 != ":" }.dropFirst()
     }
 }
 

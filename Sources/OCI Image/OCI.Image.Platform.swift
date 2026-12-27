@@ -16,16 +16,16 @@ extension OCI.Image {
             guard let first = text.utf8.firstIndex(of: 47) else {
                 throw .invalid(text)
             }
-            let afterFirst = text.index(after: first)
-            let second = text.utf8[afterFirst...].firstIndex(of: 47)
-            let variant = second.map { text[text.index(after: $0)...] }
+            let rest = text[text.utf8.index(after: first)...]
+            let second = rest.utf8.firstIndex(of: 47)
+            let variant = second.map { rest[rest.utf8.index(after: $0)...] }
             if let variant, !Self.isComponent(variant) {
                 throw .invalid(text)
             }
             do throws(OCI.Image.Platform.Component.Error) {
                 try self.init(
                     os: OS(text[..<first]),
-                    architecture: Architecture(text[afterFirst..<(second ?? text.endIndex)]),
+                    architecture: Architecture(second.map { rest[..<$0] } ?? rest),
                     variant: variant.map(String.init)
                 )
             } catch {

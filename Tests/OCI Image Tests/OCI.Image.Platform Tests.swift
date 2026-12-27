@@ -20,7 +20,7 @@ extension `OCI.Image.Platform Tests` {
             #expect(platform.variant == "v8")
         }
 
-        @Test(arguments: ["", "linux", "linux/", "/amd64", "linux/amd64/", "linux/amd64/v8/x", "lin ux/amd64"])
+        @Test(arguments: ["", "linux", "linux/", "/amd64", "linux/amd64/", "linux/amd64/v8/x", "lin ux/amd64", "linux/\u{301}amd64", "linux/amd64/\u{301}v8"])
         func `an invalid platform is rejected`(_ value: String) {
             #expect(throws: OCI.Image.Platform.Error.self) { try OCI.Image.Platform(value) }
         }
