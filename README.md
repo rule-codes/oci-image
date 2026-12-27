@@ -1,5 +1,7 @@
 # oci-image
 
+An independent implementation of OCI Image. Not affiliated with, endorsed by or certified by the Open Container Initiative.
+
 Use this package when you need values from the OCI Image Format Specification as types: an image digest and a platform.
 
 Class: standard.
